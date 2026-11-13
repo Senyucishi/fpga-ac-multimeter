@@ -1,0 +1,15 @@
+.DS_Store
+
+# Local course reference material.
+/资料/
+
+# Quartus and simulation outputs.
+/db/
+/incremental_db/
+/output_files/
+*.qws
+*.qsf.bak
+work-obj*.cf
+*.o
+*.vcd
+*.ghw
