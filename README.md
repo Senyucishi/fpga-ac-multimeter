@@ -94,3 +94,16 @@ PPT 给出 500 V、50 A 标称量程，四位显示末码对应 499.9 V、49.99 
 | 51 Hz，电流滞后 60° | 428.6 | 28.57 | 6.12 | 10.61 | 0.500 |
 | 50 Hz，反向电流 | 286.0 | 28.60 | −8.18 | 0.00 | 1.000 |
 | 50 Hz，电压含三次谐波 | 436.7 | 28.56 | 6.11 | 10.88 | 0.489 |
+
+## 通过 SSH 上传到 GitHub
+
+在 GitHub 添加 SSH 公钥后，用 `ssh -T git@github.com` 核对返回的账号。将 [github-push.sh](scripts/github-push.sh) 复制到其他工程也可以使用。脚本从当前 Git 仓库读取分支和 `origin`，推送已经提交的内容，再通过 SSH 读取远端分支的提交号。两边一致才返回成功，并打印 GitHub 提交链接。
+
+首次上传时，在 GitHub 创建空仓库并绑定 SSH 地址。已有 `origin` 时用 `git remote set-url origin git@github.com:OWNER/REPO.git` 切换地址。
+
+```sh
+git remote add origin git@github.com:OWNER/REPO.git
+./scripts/github-push.sh
+```
+
+日常提交后运行 `./scripts/github-push.sh`。只检查远端时运行 `./scripts/github-push.sh --verify-only`。
