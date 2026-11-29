@@ -1,0 +1,5 @@
+source ac_multimeter.qsf
+
+# Waveform demonstrations use one 50 Hz cycle and 100 us key debounce.
+set_parameter -name WINDOW_SAMPLES 160
+set_parameter -name DEBOUNCE_CYCLES 5000

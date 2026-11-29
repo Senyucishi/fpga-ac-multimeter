@@ -77,6 +77,8 @@ PPT 给出 500 V、50 A 标称量程，四位显示末码对应 499.9 V、49.99 
 
 ## 编译与仿真
 
+Quartus 的五份功能演示波形及操作步骤见 [VWF 演示说明](sim/vwf/README.md)。
+
 用带 Cyclone V 器件支持的 Quartus 打开 `ac_multimeter.qpf`，运行 **Start Compilation**。工程已包含 [管脚分配](ac_multimeter.qsf) 和 [50 MHz 时钟约束](ac_multimeter.sdc)。板上接好外接 ADC 和电平转换电路后，可用 Programmer 通过 USB-Blaster 下载编译生成的 `output_files/ac_multimeter.sof`。当前工作区已完成 GHDL 仿真及 RTL 综合检查，Quartus 布局布线和实板验证待完成。
 
 在工程目录运行以下命令。若 GHDL 没有加入 PATH，可通过环境变量 `GHDL` 指向其可执行文件。
@@ -97,13 +99,10 @@ PPT 给出 500 V、50 A 标称量程，四位显示末码对应 499.9 V、49.99 
 
 ## 通过 SSH 上传到 GitHub
 
-在 GitHub 添加 SSH 公钥后，用 `ssh -T git@github.com` 核对返回的账号。将 [github-push.sh](scripts/github-push.sh) 复制到其他工程也可以使用。脚本从当前 Git 仓库读取分支和 `origin`，推送已经提交的内容，再通过 SSH 读取远端分支的提交号。两边一致才返回成功，并打印 GitHub 提交链接。
+在 GitHub 添加 SSH 公钥后，用 `ssh -T git@github.com` 核对返回的账号。当前项目的 `origin` 已使用 SSH。手动推送时可运行 `git push`。
 
-首次上传时，在 GitHub 创建空仓库并绑定 SSH 地址。已有 `origin` 时用 `git remote set-url origin git@github.com:OWNER/REPO.git` 切换地址。
+装有全局 Codex 技能 `$github-ssh-push` 时，可以在项目目录运行以下命令。脚本推送当前分支，再通过 SSH 比对 GitHub 上的提交号。一致时会打印提交链接。加上 `--verify-only` 可只做比对。
 
 ```sh
-git remote add origin git@github.com:OWNER/REPO.git
-./scripts/github-push.sh
+"${CODEX_HOME:-$HOME/.codex}/skills/github-ssh-push/scripts/github-push.sh"
 ```
-
-日常提交后运行 `./scripts/github-push.sh`。只检查远端时运行 `./scripts/github-push.sh --verify-only`。
