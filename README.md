@@ -1,6 +1,16 @@
 # 基于 FPGA 的数字式工频有效值多用表
 
-本工程对应《EDA 技术自主性学习与研究项目》PPT 第 19–29 页。使用 DE1-SoC（Cyclone V 5CSEMA5F31C6N）和两片外接 ADC0809，对同一路 49–51 Hz 交流信号同步测量电压、电流、有功功率、无功功率和功率因数。Quartus 工程为 [ac_multimeter.qpf](ac_multimeter.qpf)，顶层实体及文件为 [ac_multimeter_top](rtl/ac_multimeter_top.vhd)。
+本项目对应《EDA 技术自主性学习与研究项目》PPT 第 19–29 页。使用 DE1-SoC（Cyclone V 5CSEMA5F31C6N）和两片外接 ADC0809，对同一路 49–51 Hz 交流信号同步测量电压、电流、有功功率、无功功率和功率因数。
+
+## Quartus 工程
+
+| 工程 | 用途 | 说明 |
+| --- | --- | --- |
+| [正式测量](projects/ac_multimeter/ac_multimeter.qpf) | 接两片外部 ADC0809，在 DE1-SoC 上实测 | [外接 ADC 接线](#外接-adc0809) |
+| [波形演示](projects/ac_multimeter_demo/ac_multimeter_demo.qpf) | 用五份 VWF 演示双 ADC 握手、测量和异常处理 | [波形与操作步骤](projects/ac_multimeter_demo/README.md) |
+| [无 ADC 自检](projects/ac_multimeter_selftest/ac_multimeter_selftest.qpf) | 用 SW1、SW0 选择三组内置样本，测试按键、LED、数码管和测量逻辑 | [自检步骤、预期读数与波形](projects/ac_multimeter_selftest/README.md) |
+
+三个工程共用根目录的 `rtl/`。下载或移动时请保留完整的仓库目录结构。
 
 ## 设计与模块
 
@@ -77,9 +87,7 @@ PPT 给出 500 V、50 A 标称量程，四位显示末码对应 499.9 V、49.99 
 
 ## 编译与仿真
 
-Quartus 的五份功能演示波形及操作步骤见 [VWF 演示说明](sim/vwf/README.md)。
-
-用带 Cyclone V 器件支持的 Quartus 打开 `ac_multimeter.qpf`，运行 **Start Compilation**。工程已包含 [管脚分配](ac_multimeter.qsf) 和 [50 MHz 时钟约束](ac_multimeter.sdc)。板上接好外接 ADC 和电平转换电路后，可用 Programmer 通过 USB-Blaster 下载编译生成的 `output_files/ac_multimeter.sof`。当前工作区已完成 GHDL 仿真及 RTL 综合检查，Quartus 布局布线和实板验证待完成。
+用带 Cyclone V 器件支持的 Quartus 打开 [正式测量工程](projects/ac_multimeter/ac_multimeter.qpf)，运行 **Start Compilation**。工程已包含 [管脚分配](projects/ac_multimeter/ac_multimeter.qsf) 和 [50 MHz 时钟约束](projects/ac_multimeter/ac_multimeter.sdc)。板上接好外接 ADC 和电平转换电路后，可用 Programmer 通过 USB-Blaster 下载工程目录的 `output_files/ac_multimeter.sof`。当前工作区已完成 GHDL 仿真及 RTL 综合检查，Quartus 布局布线和实板验证待完成。
 
 在工程目录运行以下命令。若 GHDL 没有加入 PATH，可通过环境变量 `GHDL` 指向其可执行文件。
 
@@ -89,6 +97,7 @@ Quartus 的五份功能演示波形及操作步骤见 [VWF 演示说明](sim/vwf
 
 - [tb_power_calculator.vhd](sim/tb_power_calculator.vhd) 用 8000 对量化样本逐项比对参考计算，覆盖 49–51 Hz、非整数频率、谐波、反向功率、零电流和 ADC 触顶。
 - [tb_ac_multimeter.vhd](sim/tb_ac_multimeter.vhd) 模拟双 ADC 的 EOC 延迟与数据总线驱动时序。用缩短的窗口验证 8 kHz 转换、五档显示、按键消抖、过量程和缺样恢复。
+- [tb_ac_multimeter_selftest.vhd](sim/tb_ac_multimeter_selftest.vhd) 验证三组内置样本的读数、拨码切换、复位和全亮测试。
 
 | 仿真输入 | U (V) | I (A) | P (kW) | Q (kvar) | PF |
 | --- | ---: | ---: | ---: | ---: | ---: |

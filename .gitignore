@@ -4,9 +4,10 @@
 /资料/
 
 # Quartus and simulation outputs.
-/db/
-/incremental_db/
-/output_files/
+db/
+incremental_db/
+output_files/
+/projects/*/simulation/
 *.qws
 *.qsf.bak
 work-obj*.cf

@@ -1,28 +1,33 @@
 set_global_assignment -name FAMILY "Cyclone V"
 set_global_assignment -name DEVICE 5CSEMA5F31C6
-set_global_assignment -name TOP_LEVEL_ENTITY ac_multimeter_top
+set_global_assignment -name TOP_LEVEL_ENTITY ac_multimeter_selftest_top
 set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
 set_global_assignment -name STRATIX_DEVICE_IO_STANDARD "3.3-V LVTTL"
 set_global_assignment -name RESERVE_ALL_UNUSED_PINS "AS INPUT TRI-STATED"
-set_global_assignment -name SDC_FILE ac_multimeter.sdc
+set_global_assignment -name SDC_FILE ac_multimeter_selftest.sdc
 
-set_global_assignment -name VHDL_FILE rtl/clock_gen.vhd
-set_global_assignment -name VHDL_FILE rtl/adc0809.vhd
-set_global_assignment -name VHDL_FILE rtl/sample_pair.vhd
-set_global_assignment -name VHDL_FILE rtl/window_accumulator.vhd
-set_global_assignment -name VHDL_FILE rtl/unsigned_divider.vhd
-set_global_assignment -name VHDL_FILE rtl/integer_sqrt.vhd
-set_global_assignment -name VHDL_FILE rtl/power_calculator.vhd
-set_global_assignment -name VHDL_FILE rtl/mode_control.vhd
-set_global_assignment -name VHDL_FILE rtl/binary_to_bcd.vhd
-set_global_assignment -name VHDL_FILE rtl/seven_segment.vhd
-set_global_assignment -name VHDL_FILE rtl/meter_display.vhd
-set_global_assignment -name VHDL_FILE rtl/ac_multimeter_top.vhd
+set_global_assignment -name VHDL_FILE ../../rtl/clock_gen.vhd
+set_global_assignment -name VHDL_FILE ../../rtl/adc0809.vhd
+set_global_assignment -name VHDL_FILE ../../rtl/sample_pair.vhd
+set_global_assignment -name VHDL_FILE ../../rtl/window_accumulator.vhd
+set_global_assignment -name VHDL_FILE ../../rtl/unsigned_divider.vhd
+set_global_assignment -name VHDL_FILE ../../rtl/integer_sqrt.vhd
+set_global_assignment -name VHDL_FILE ../../rtl/power_calculator.vhd
+set_global_assignment -name VHDL_FILE ../../rtl/mode_control.vhd
+set_global_assignment -name VHDL_FILE ../../rtl/binary_to_bcd.vhd
+set_global_assignment -name VHDL_FILE ../../rtl/seven_segment.vhd
+set_global_assignment -name VHDL_FILE ../../rtl/meter_display.vhd
+set_global_assignment -name VHDL_FILE ../../rtl/ac_multimeter_top.vhd
+set_global_assignment -name VHDL_FILE ../../rtl/adc0809_test_source.vhd
+set_global_assignment -name VHDL_FILE ../../rtl/ac_multimeter_selftest_top.vhd
 
-# DE1-SoC onboard clock, KEY0 (reset), KEY1 (mode), and LEDs.
+# DE1-SoC onboard clock, KEY0 (reset), KEY1 (mode), KEY2 (lamp test), and LEDs.
 set_location_assignment PIN_AF14 -to clock_50
 set_location_assignment PIN_AA14 -to {key[0]}
 set_location_assignment PIN_AA15 -to {key[1]}
+set_location_assignment PIN_W15 -to {key[2]}
+set_location_assignment PIN_AB12 -to {sw[0]}
+set_location_assignment PIN_AC12 -to {sw[1]}
 set_location_assignment PIN_V16 -to {ledr[0]}
 set_location_assignment PIN_W16 -to {ledr[1]}
 set_location_assignment PIN_V17 -to {ledr[2]}
@@ -30,6 +35,9 @@ set_location_assignment PIN_V18 -to {ledr[3]}
 set_location_assignment PIN_W17 -to {ledr[4]}
 set_location_assignment PIN_W19 -to {ledr[5]}
 set_location_assignment PIN_Y19 -to {ledr[6]}
+set_location_assignment PIN_W20 -to {ledr[7]}
+set_location_assignment PIN_W21 -to {ledr[8]}
+set_location_assignment PIN_Y21 -to {ledr[9]}
 
 # DE1-SoC onboard seven-segment displays.
 set_location_assignment PIN_AH28 -to {hex0[6]}
@@ -74,30 +82,3 @@ set_location_assignment PIN_AB27 -to {hex5[3]}
 set_location_assignment PIN_Y27 -to {hex5[2]}
 set_location_assignment PIN_AA28 -to {hex5[1]}
 set_location_assignment PIN_V25 -to {hex5[0]}
-
-# External ADC0809 pair, using GPIO_0 for voltage and GPIO_1 for current.
-set_location_assignment PIN_AC18 -to {adc_v_data[0]}
-set_location_assignment PIN_Y17 -to {adc_v_data[1]}
-set_location_assignment PIN_AD17 -to {adc_v_data[2]}
-set_location_assignment PIN_Y18 -to {adc_v_data[3]}
-set_location_assignment PIN_AK16 -to {adc_v_data[4]}
-set_location_assignment PIN_AK18 -to {adc_v_data[5]}
-set_location_assignment PIN_AK19 -to {adc_v_data[6]}
-set_location_assignment PIN_AJ19 -to {adc_v_data[7]}
-set_location_assignment PIN_AJ17 -to adc_v_eoc
-set_location_assignment PIN_AJ16 -to adc_v_ale
-set_location_assignment PIN_AH18 -to adc_v_start
-set_location_assignment PIN_AH17 -to adc_v_oe
-set_location_assignment PIN_AG16 -to adc_clk
-set_location_assignment PIN_AB17 -to {adc_i_data[0]}
-set_location_assignment PIN_AA21 -to {adc_i_data[1]}
-set_location_assignment PIN_AB21 -to {adc_i_data[2]}
-set_location_assignment PIN_AC23 -to {adc_i_data[3]}
-set_location_assignment PIN_AD24 -to {adc_i_data[4]}
-set_location_assignment PIN_AE23 -to {adc_i_data[5]}
-set_location_assignment PIN_AE24 -to {adc_i_data[6]}
-set_location_assignment PIN_AF25 -to {adc_i_data[7]}
-set_location_assignment PIN_AF26 -to adc_i_eoc
-set_location_assignment PIN_AG25 -to adc_i_ale
-set_location_assignment PIN_AG26 -to adc_i_start
-set_location_assignment PIN_AH24 -to adc_i_oe

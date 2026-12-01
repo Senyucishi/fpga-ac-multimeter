@@ -14,7 +14,7 @@
 
 ## 在 Quartus 中重新运行
 
-1. 打开 [ac_multimeter_demo.qpf](../../ac_multimeter_demo.qpf)，运行 **Processing → Start Compilation**。演示工程将顶层参数设为 `WINDOW_SAMPLES = 160` 和 `DEBOUNCE_CYCLES = 5000`，对应 20 ms 测量窗口和 100 μs 消抖。板级工程 `ac_multimeter.qpf` 使用原来的 1 s 窗口和 20 ms 消抖。
+1. 打开 [ac_multimeter_demo.qpf](ac_multimeter_demo.qpf)，运行 **Processing → Start Compilation**。演示工程将顶层参数设为 `WINDOW_SAMPLES = 160` 和 `DEBOUNCE_CYCLES = 5000`，对应 20 ms 测量窗口和 100 μs 消抖。板级工程 [ac_multimeter.qpf](../ac_multimeter/ac_multimeter.qpf) 使用原来的 1 s 窗口和 20 ms 消抖。
 2. 使用 **File → Open** 选中某个 `.vwf`，在 Simulation Waveform Editor 中选择 **Simulation → Run Functional Simulation**。使用 Quartus 中已配置的 ModelSim 或 Questa。若新版 Questa 提示 `-novopt` 已弃用，可在 **Simulation Settings** 中去掉该选项。[Altera 的设置说明](https://community.altera.com/discussions/quartus-prime/university-program-vwf-simulation/337599)
 3. 放大表中的时间段，核对 `ledr` 和 `hex5…hex0`。表中时间以 GHDL 的 RTL 仿真为准。
 
